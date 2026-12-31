@@ -1,0 +1,6 @@
+{
+  "name": "VN2000 Map",
+  "description": "Bản đồ tra cứu và chuyển đổi tọa độ VN-2000 sang ảnh vệ tinh tối giản, dễ dùng trên điện thoại.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

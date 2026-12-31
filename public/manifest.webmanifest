@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "VN2000",
+  "short_name": "VN2000",
+  "description": "Ứng dụng bản đồ tối giản tra cứu tọa độ VN-2000 theo GPS hoặc chọn trên bản đồ và chuyển điểm VN-2000 lên ảnh vệ tinh.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#047857",
+  "background_color": "#03684b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

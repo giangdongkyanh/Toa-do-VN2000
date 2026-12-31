@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#03684B"/>
+  <g stroke="#6EE7B7" stroke-opacity="0.32" stroke-width="4" fill="none">
+    <path d="M0 130 H512 M0 382 H512 M130 0 V512 M382 0 V512"/>
+    <path d="M-20 430 Q140 330 270 390 T530 290"/>
+    <path d="M-20 90 Q160 150 280 70 T530 120"/>
+    <path d="M70 512 L190 360 L340 420 L460 512"/>
+  </g>
+  <g stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round">
+    <line x1="256" y1="142" x2="256" y2="162"/>
+    <line x1="256" y1="178" x2="256" y2="198"/>
+    <line x1="228" y1="170" x2="248" y2="170"/>
+    <line x1="264" y1="170" x2="284" y2="170"/>
+  </g>
+  <text x="256" y="294" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="110" font-weight="800" letter-spacing="-2">VN2000</text>
+</svg>

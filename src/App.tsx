@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Capacitor } from '@capacitor/core';
-import { Geolocation } from '@capacitor/geolocation';
 import {
   Check,
   ChevronDown,
@@ -25,6 +23,7 @@ import { AboutSheet } from './components/AboutSheet';
 import { CoordInputSheet } from './components/CoordInputSheet';
 import { ProvinceSheet } from './components/ProvinceSheet';
 import { DEFAULT_PROVINCE, VIETNAM_PROVINCES, type ProvinceMeridian } from './data/provinces';
+import { GeoLocationError, getCurrentLocation } from './utils/geolocation';
 import {
   formatVn2000,
   formatWgs84,
@@ -195,62 +194,17 @@ export function App() {
 
   const handleLocateMe = async () => {
     setIsLocating(true);
-
-    if (Capacitor.isNativePlatform()) {
-      try {
-        const perm = await Geolocation.checkPermissions();
-        if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
-          const requested = await Geolocation.requestPermissions();
-          if (requested.location !== 'granted' && requested.coarseLocation !== 'granted') {
-            setIsLocating(false);
-            showToast('Vui lòng cấp quyền vị trí để xem tọa độ hiện tại.');
-            return;
-          }
-        }
-        const position = await Geolocation.getCurrentPosition({
-          enableHighAccuracy: true,
-          timeout: 12000,
-          maximumAge: 10000,
-        });
-        applyGpsPosition(
-          position.coords.latitude,
-          position.coords.longitude,
-          position.coords.accuracy
-        );
-      } catch {
-        setIsLocating(false);
-        showToast('Không thể lấy tín hiệu GPS, hãy bật định vị và thử lại.');
-      }
-      return;
-    }
-
-    if (!('geolocation' in navigator)) {
+    try {
+      const pos = await getCurrentLocation();
+      applyGpsPosition(pos.lat, pos.lng, pos.accuracy);
+    } catch (error) {
       setIsLocating(false);
-      showToast('Thiết bị không hỗ trợ định vị GPS.');
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude, accuracy } = position.coords;
-        applyGpsPosition(latitude, longitude, accuracy);
-      },
-      (error) => {
-        setIsLocating(false);
-        if (error.code === error.PERMISSION_DENIED) {
-          showToast('Vui lòng cấp quyền vị trí để xem tọa độ hiện tại.');
-        } else if (error.code === error.TIMEOUT) {
-          showToast('Không lấy được tín hiệu GPS, vui lòng thử lại.');
-        } else {
-          showToast('Không thể xác định vị trí hiện tại.');
-        }
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 12000,
-        maximumAge: 10000,
+      if (error instanceof GeoLocationError) {
+        showToast(error.message);
+      } else {
+        showToast('Không thể xác định vị trí hiện tại.');
       }
-    );
+    }
   };
 
   const handlePlotVn2000 = (x: number, y: number) => {

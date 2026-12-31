@@ -11,7 +11,7 @@ Tính năng chính:
 • Xem bản đồ chế độ Mặc định và Ảnh vệ tinh rõ nét, chuyển đổi chỉ bằng 1 chạm.
 • Lấy tọa độ VN-2000 (X Bắc, Y Đông) và WGS-84 của vị trí GPS hiện tại hoặc bất kỳ điểm nào chạm trên bản đồ.
 • Nhập hoặc dán nhanh cặp tọa độ VN-2000 để định vị chính xác điểm đó trực tiếp trên bản đồ ảnh vệ tinh.
-• Hỗ trợ đầy đủ kinh tuyến trục của 63 tỉnh/thành phố (múi chiếu 3° địa chính và 6° quốc gia), sử dụng bộ 7 tham số chuẩn theo Quyết định 05/2007/QĐ-BTNMT.
+• Hỗ trợ đầy đủ kinh tuyến trục của 34 tỉnh, thành mới và 63 tỉnh cũ (múi chiếu 3° địa chính và 6° quốc gia), sử dụng bộ 7 tham số chuẩn theo Quyết định 05/2007/QĐ-BTNMT.
 • Giao diện tối giản, dễ dùng bằng một tay, sao chép tọa độ nhanh chóng.`;
 
 interface AboutSheetProps {
@@ -101,7 +101,7 @@ export function AboutSheet({ open, onClose, onCopyDescription }: AboutSheetProps
 
         <ul className="mt-4 divide-y divide-slate-100 border-y border-slate-100 text-sm text-slate-700">
           <li className="py-2.5">Bản đồ mặc định và ảnh vệ tinh rõ nét</li>
-          <li className="py-2.5">Đủ 63 kinh tuyến trục tỉnh/thành (múi 3° và 6°)</li>
+          <li className="py-2.5">Kinh tuyến trục 34 tỉnh mới và 63 tỉnh cũ (múi 3° và 6°)</li>
           <li className="py-2.5">Chuyển đổi chuẩn 7 tham số QĐ 05/2007/QĐ-BTNMT</li>
         </ul>
 

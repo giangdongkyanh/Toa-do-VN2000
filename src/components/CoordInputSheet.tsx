@@ -5,6 +5,7 @@ import {
   looksSwapped,
   parseNumberInput,
   splitPastedPair,
+  type Meridian6,
   type ZoneWidth,
 } from '../utils/vn2000';
 
@@ -12,6 +13,8 @@ interface CoordInputSheetProps {
   open: boolean;
   province: ProvinceMeridian;
   zone: ZoneWidth;
+  meridian6: Meridian6;
+  onChangeMeridian6: (value: Meridian6) => void;
   initialX?: string;
   initialY?: string;
   onClose: () => void;
@@ -23,6 +26,8 @@ export function CoordInputSheet({
   open,
   province,
   zone,
+  meridian6,
+  onChangeMeridian6,
   initialX = '',
   initialY = '',
   onClose,
@@ -91,7 +96,7 @@ export function CoordInputSheet({
     const y = parseNumberInput(yText);
 
     if (x === null || y === null) {
-      setError('Vui lòng nhập đầy đủ cả tọa độ X và Y.');
+      setError('Thiếu hoặc sai định dạng X, Y. Ví dụ: 2326346.73');
       return;
     }
 
@@ -129,7 +134,7 @@ export function CoordInputSheet({
 
         <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-500">
           <span className="truncate">
-            {province.name} · {province.lonLabel} · Múi {zone}°
+            {zone === 3 ? `${province.name} · ${province.lonLabel}` : `Kinh tuyến trục ${meridian6}°`} · Múi {zone}°
           </span>
           <button
             type="button"
@@ -141,6 +146,23 @@ export function CoordInputSheet({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3.5" noValidate>
+          {zone === 6 && (
+            <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+              {([105, 111, 117] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={meridian6 === value}
+                  onClick={() => onChangeMeridian6(value)}
+                  className={`h-9 rounded-lg text-xs font-semibold ${
+                    meridian6 === value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+                  }`}
+                >
+                  {value}°
+                </button>
+              ))}
+            </div>
+          )}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label htmlFor="coord-x" className="text-sm font-medium text-slate-700">

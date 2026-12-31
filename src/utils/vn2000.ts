@@ -2,6 +2,13 @@ import proj4 from 'proj4';
 
 export type ZoneWidth = 3 | 6;
 
+export type Meridian6 = 105 | 111 | 117;
+
+/** Kinh tuyến trục múi 6° (UTM 48, 49, 50) theo kinh độ của điểm. */
+export function meridian6For(lng: number): Meridian6 {
+  return lng < 108 ? 105 : lng < 114 ? 111 : 117;
+}
+
 export interface Vn2000Point {
   /** Northing (Bắc), meters — Vietnamese surveying convention (7 digits in Vietnam, ~900,000–2,600,000) */
   x: number;
@@ -74,31 +81,36 @@ export function formatWgs84(lat: number, lng: number): string {
 }
 
 /**
- * Parse a user-typed numeric string accepting comma or dot decimals and optional spaces.
+ * Parse a coordinate in meters. Accepts "2326346.73", "2326346,73",
+ * "2.326.346,73", "2,326,346.73" and "588.589" (= 588589).
  */
 export function parseNumberInput(raw: string): number | null {
-  const cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
-  if (!cleaned) return null;
-  const num = Number(cleaned);
-  return Number.isFinite(num) ? num : null;
+  let s = raw.trim().replace(/\s+/g, '');
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
+    s = s.replace(/,/g, '');
+  } else {
+    s = s.replace(',', '.');
+  }
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return Number(s);
 }
 
 /**
- * Parse a pasted pair of coordinates such as "2326346.73, 588589.02" or "2326346.73 588589.02".
+ * Parse a pasted pair such as "2326346.73,588589.02", "2326346,73 588589,02" or "X=... Y=...".
  */
 export function splitPastedPair(raw: string): [string, string] | null {
-  const trimmed = raw.trim();
-  const byTabOrSemi = trimmed.split(/[\t;]+/).map((s) => s.trim()).filter(Boolean);
-  if (byTabOrSemi.length === 2) {
-    return [byTabOrSemi[0], byTabOrSemi[1]];
-  }
-  const byCommaSpace = trimmed.split(/,\s+/).map((s) => s.trim()).filter(Boolean);
-  if (byCommaSpace.length === 2) {
-    return [byCommaSpace[0], byCommaSpace[1]];
-  }
-  const byWhitespace = trimmed.split(/\s+/).filter(Boolean);
-  if (byWhitespace.length === 2) {
-    return [byWhitespace[0], byWhitespace[1]];
+  const text = raw.replace(/[XY]\s*[=:]/gi, ' ').trim();
+  const isPair = (parts: string[]): parts is [string, string] =>
+    parts.length === 2 && parts.every((v) => (parseNumberInput(v) ?? 0) >= 1000);
+
+  const compact = text.match(/^(\d{6,7}(?:\.\d+)?),(\d{6,7}(?:\.\d+)?)$/);
+  if (compact) return [compact[1], compact[2]];
+
+  for (const separator of [/[\t\n;]+/, /,\s+/, /\s+/]) {
+    const parts = text.split(separator).map((v) => v.trim()).filter(Boolean);
+    if (isPair(parts)) return parts;
   }
   return null;
 }

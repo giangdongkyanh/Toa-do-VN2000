@@ -28,8 +28,10 @@ import {
   formatVn2000,
   formatWgs84,
   isNearVietnam,
+  meridian6For,
   vn2000ToWgs84,
   wgs84ToVn2000,
+  type Meridian6,
   type ZoneWidth,
 } from './utils/vn2000';
 
@@ -104,6 +106,7 @@ export function App() {
   const [layer, setLayer] = useState<MapLayerType>(loadSavedLayer);
   const [province, setProvince] = useState<ProvinceMeridian>(loadSavedProvince);
   const [zone, setZone] = useState<ZoneWidth>(loadSavedZone);
+  const [inputMeridian6, setInputMeridian6] = useState<Meridian6>(() => meridian6For(province.lon0));
   const [selectedPoint, setSelectedPoint] = useState<SelectedPoint | null>(null);
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [cameraTarget, setCameraTarget] = useState<CameraTarget | null>(null);
@@ -136,10 +139,13 @@ export function App() {
     };
   }, []);
 
+  const activeMeridian =
+    zone === 3 || !selectedPoint ? province.lon0 : meridian6For(selectedPoint.lng);
+
   const vn2000 = useMemo(() => {
     if (!selectedPoint) return null;
-    return wgs84ToVn2000(selectedPoint.lat, selectedPoint.lng, province.lon0, zone);
-  }, [selectedPoint, province.lon0, zone]);
+    return wgs84ToVn2000(selectedPoint.lat, selectedPoint.lng, activeMeridian, zone);
+  }, [selectedPoint, activeMeridian, zone]);
 
   const handleLayerChange = (next: MapLayerType) => {
     setLayer(next);
@@ -208,7 +214,7 @@ export function App() {
   };
 
   const handlePlotVn2000 = (x: number, y: number) => {
-    const result = vn2000ToWgs84(x, y, province.lon0, zone);
+    const result = vn2000ToWgs84(x, y, zone === 3 ? province.lon0 : inputMeridian6, zone);
     if (!result) {
       showToast('Tọa độ không hợp lệ.');
       return;
@@ -338,7 +344,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed left-1/2 top-[calc(max(0.75rem,env(safe-area-inset-top))+3.5rem)] z-30 -translate-x-1/2 rounded-xl bg-slate-900/92 px-3.5 py-2 text-center text-xs font-medium text-white shadow-lg backdrop-blur-md whitespace-nowrap max-w-[calc(100vw-2rem)] truncate animate-fade-in"
+          className="pointer-events-none fixed left-1/2 top-[calc(max(0.75rem,env(safe-area-inset-top))+3.5rem)] z-30 -translate-x-1/2 rounded-xl bg-slate-900/92 px-3.5 py-2 text-center text-xs font-medium text-white shadow-lg backdrop-blur-md w-max max-w-[calc(100vw-2rem)] animate-fade-in"
         >
           {toast}
         </div>
@@ -400,7 +406,7 @@ export function App() {
                   <span className="font-medium text-slate-700 truncate">{sourceLabel}</span>
                   <span aria-hidden="true">·</span>
                   <span className="whitespace-nowrap">
-                    {province.lonLabel} ({zone}°)
+                    {zone === 3 ? province.lonLabel : `${activeMeridian}°00'`} ({zone}°)
                   </span>
                   {selectedPoint.source === 'gps' && selectedPoint.accuracy !== undefined && (
                     <>
@@ -495,6 +501,8 @@ export function App() {
         open={inputOpen}
         province={province}
         zone={zone}
+        meridian6={inputMeridian6}
+        onChangeMeridian6={setInputMeridian6}
         onClose={() => setInputOpen(false)}
         onOpenProvincePicker={() => {
           setInputOpen(false);

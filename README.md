@@ -5,7 +5,7 @@
 - **Tên ứng dụng:** `VN2000`
 - **Mã gói (Package ID):** `com.vn2000.app`
 - **Phiên bản:** `1.0.0`
-- **Chuẩn chuyển đổi:** 7 tham số Helmert theo Quyết định `05/2007/QĐ-BTNMT` (hỗ trợ đủ 63 kinh tuyến trục tỉnh/thành, múi chiếu 3° và 6°)
+- **Chuẩn chuyển đổi:** 7 tham số Helmert theo Quyết định `05/2007/QĐ-BTNMT` (kinh tuyến trục 34 tỉnh mới và 63 tỉnh cũ, múi chiếu 3° và 6°)
 
 ---
 
@@ -39,5 +39,5 @@ Trong Android Studio: chọn **Build → Build Bundle(s) / APK(s) → Build APK(
 > - **Bản đồ Mặc định & Ảnh vệ tinh:** Chuyển đổi nhanh giữa bản đồ đường phố và ảnh vệ tinh rõ nét chỉ với 1 chạm.
 > - **Xem tọa độ VN-2000 nhanh:** Hiển thị ngay tọa độ `X` (Bắc), `Y` (Đông) và `WGS-84` của vị trí GPS hiện tại hoặc bất kỳ điểm nào chạm trên bản đồ.
 > - **Đưa điểm VN-2000 lên ảnh vệ tinh:** Nhập hoặc dán nhanh cặp tọa độ `X, Y` (có cảnh báo tự động khi nhập ngược X/Y), ứng dụng tự chuyển sang nền ảnh vệ tinh và ghim tâm ngắm đúng vị trí điểm.
-> - **Đầy đủ 63 tỉnh/thành phố:** Hỗ trợ bảng kinh tuyến trục chuẩn của 63 tỉnh/thành, cho phép chọn múi chiếu 3° (địa chính) và múi chiếu 6° (quốc gia) với bộ 7 tham số chuẩn theo Quyết định 05/2007/QĐ-BTNMT.
+> - **34 tỉnh mới và 63 tỉnh cũ:** Hỗ trợ bảng kinh tuyến trục của cả hai, cho phép chọn múi chiếu 3° (địa chính) và múi chiếu 6° (quốc gia) với bộ 7 tham số chuẩn theo Quyết định 05/2007/QĐ-BTNMT.
 > - **Tối giản & dễ thao tác:** Giao diện sạch, chữ số rõ nét ngoài trời, thao tác thuận tiện bằng một tay và sao chép tọa độ nhanh chóng.
